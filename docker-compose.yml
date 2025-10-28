@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    container_name: ozon_price_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./ozon_tracker.db:/app/ozon_tracker.db
+      - ./ozon_cookies.pkl:/app/ozon_cookies.pkl
+    environment:
+      - HEADLESS=True
